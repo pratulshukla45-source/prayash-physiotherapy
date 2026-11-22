@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | Prayash Healthcare</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #243447;
+        }
+
+        header {
+            background: #087f8c;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 { margin: 0; font-size: 23px; }
+
+        .logout-button {
+            background: white;
+            color: #087f8c;
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-top: 4px solid #087f8c;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .card p { color: #64748b; margin: 0 0 12px; }
+        .card strong { font-size: 30px; }
+
+        .pending { border-color: #f59e0b; }
+        .confirmed { border-color: #16a34a; }
+        .completed { border-color: #2563eb; }
+        .rejected { border-color: #dc2626; }
+
+        .table-wrap {
+            margin-top: 28px;
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th { background: #f8fafc; }
+
+        .status {
+            font-weight: bold;
+        }
+        .status-alert {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 2px solid #059669;
+            border-left: 6px solid #047857;
+            padding: 16px 20px;
+            margin: 15px 0 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        }
+        .Pending { color: #b45309; }
+        .Confirmed { color: #15803d; }
+        .Completed { color: #1d4ed8; }
+        .Rejected { color: #b91c1c; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 19px; }
+            main { padding: 0 12px; }
+            .table-wrap { padding: 12px; }
+        }
+        
+        .appointment-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin: 18px 0;
+        }
+
+        .appointment-filters input,
+        .appointment-filters select {
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .appointment-filters input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .appointment-filters button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #087f8c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .appointment-filters a {
+            color: #087f8c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Prayash Healthcare — Doctor Dashboard</h1>
+
+        <form method="post" action="{% url 'doctor_logout' %}">
+            {% csrf_token %}
+            <button class="logout-button" type="submit">Logout</button>
+        </form>
+    </header>
+
+    <main>
+        <h2>Appointment Overview</h2>
+
+        <section class="cards">
+            <div class="card">
+                <p>Total Appointments</p>
+                <strong>{{ total_appointments }}</strong>
+            </div>
+
+            <div class="card pending">
+                <p>Pending</p>
+                <strong>{{ pending_count }}</strong>
+            </div>
+
+            <div class="card confirmed">
+                <p>Confirmed</p>
+                <strong>{{ confirmed_count }}</strong>
+            </div>
+
+            <div class="card completed">
+                <p>Completed</p>
+                <strong>{{ completed_count }}</strong>
+            </div>
+
+            <div class="card rejected">
+                <p>Rejected</p>
+                <strong>{{ rejected_count }}</strong>
+            </div>
+        </section>
+
+        <section class="table-wrap">
+            <h2>Recent Appointments</h2>
+
+            <form method="get" action="{% url 'doctor_dashboard' %}"
+                class="appointment-filters">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search name, phone or email"
+                    value="{{ search_query }}"
+                >
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+
+                    {% for value, label in status_choices %}
+                        <option value="{{ value }}"
+                            {% if selected_status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ selected_date }}"
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="{% url 'doctor_dashboard' %}">
+                    Clear Filters
+                </a>
+            </form>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="status-alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Date</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.name }}</td>
+                        <td>{{ appointment.phone }}</td>
+                        <td>{{ appointment.email|default:"—" }}</td>
+                        <td>{{ appointment.date|date:"d M Y" }}</td>
+                        <td>{{ appointment.message|default:"No message"|truncatechars:60 }}</td>
+                        <td class="status {{ appointment.status }}">
+                            {{ appointment.status }}
+                        </td>
+                        <td>
+                        <form method="post"
+                            action="{% url 'update_appointment_status' appointment.id %}">
+                            {% csrf_token %}
+
+                            <select name="status" required>
+                                {% for value, label in appointment.STATUS_CHOICES %}
+                                    <option value="{{ value }}"
+                                        {% if appointment.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                                        </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No appointments found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

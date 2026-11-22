@@ -1,0 +1,595 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prayash Healthcare Physiotherapy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+     
+</head>
+
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'images/clinic-logo.jpeg' %}" alt="Prayash Physiotherapy">
+            <span>Prayash Physiotherapy</span>
+        </div>
+
+        <button class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-links">
+            ☰
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Our Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact-info">Contact</a>
+            <a href="#appointment">Appointment</a>
+            <a href="{% url 'doctor_login' %}">Doctor Login</a>
+        </div>
+    </nav>
+
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Move Better. Feel Better. Live Better.</h1>
+
+            <p>
+                Welcome to Prayash Healthcare Physiotherapy.
+                Take the first step towards better movement,
+                improved mobility and recovery.
+            </p>
+
+            <a class="btn" href="#appointment">Book an Appointment</a>
+        </div>
+
+        <div class="hero-image-container">
+            <img
+                src="{% static 'images/therapist.jpeg' %}"
+                alt="Prayash Physiotherapy mein patient ka treatment"
+                class="hero-image"
+            >
+        </div>
+    </section>
+
+       <section class="about-section" id="about">
+         <div class="about-heading">
+           <span class="about-tag">ABOUT OUR CLINIC</span>
+
+    <h2>Your Journey to Better Movement Starts Here</h2>
+
+    <p>
+        Welcome to Prayash Health Care Physiotherapy Center,
+        where our focus is on helping individuals improve mobility,
+        manage pain, restore physical function and work towards
+        a better quality of life through personalised physiotherapy care.
+    </p>
+
+    <p>
+        Our clinic is led by Dr. Akhand Shukla, Consultant Physiotherapist,
+        who holds D.P.T., B.P.T. and M.P.T. (Ortho) qualifications.
+        He is registered with P.S.M.F., Lucknow
+        (Registration No. 03960).
+    </p>
+
+    <p>
+        Dr. Akhand Shukla also serves as Senior Physiotherapist at
+        Lok Bandhu Rajnarayan Combined Hospital, Lucknow.
+        We believe in individual attention, compassionate support
+        and a patient-focused approach to physiotherapy.
+    </p>
+
+    <p>
+        Our goal is to support every patient's recovery journey
+        and help them move with greater comfort, confidence
+        and independence.
+    </p>
+</div>
+
+   
+    <div class="about-features">
+        <div class="about-card">
+            <div class="about-icon" aria-hidden="true">💙</div>
+            <h3>Personalised Care</h3>
+            <p>
+                Care plans tailored to each patient's individual needs
+                and recovery goals.
+            </p>
+            <span class="about-card-link">Care made for you</span>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon" aria-hidden="true">🤝</div>
+            <h3>Patient First</h3>
+            <p>
+                A supportive approach focused on patient comfort,
+                progress and well-being.
+            </p>
+            <span class="about-card-link">Your comfort matters</span>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon" aria-hidden="true">🌿</div>
+            <h3>Better Mobility</h3>
+            <p>
+                Support to improve movement, flexibility and
+                everyday physical function.
+            </p>
+            <span class="about-card-link">Move with confidence</span>
+        </div>
+    </div>
+    </section>
+
+
+    
+   
+    <!-- Doctor Profile Section -->
+    <section class="doctor-profile-section" id="doctor">
+        <div class="doctor-profile-container">
+
+            <div class="doctor-hero-card">
+                <img class="doctor-hero-photo"
+                    src="{% static 'images/doctor-profile.jpeg' %}"
+                    alt="Dr. Akhand Shukla">
+
+                <div class="doctor-hero-info">
+                    <span class="doctor-profile-tag">MEET YOUR PHYSIOTHERAPIST</span>
+                    <h2>Dr. Akhand Shukla</h2>
+                    <h3>B.P.T. | M.P.T. (Ortho) | D.P.T.</h3>
+                    <p class="doctor-subtitle">Consultant Physiotherapist</p>
+
+                    <div class="doctor-quick-info">
+                        <div>
+                            <strong>Experience</strong>
+                            <span>10+ Years</span>
+                        </div>
+                        <div>
+                            <strong>Location</strong>
+                            <span>Lucknow, Uttar Pradesh</span>
+                        </div>
+                        <div>
+                            <strong>Clinic</strong>
+                            <span>Prayash Health Care Physiotherapy Center</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doctor-credentials-heading">
+                <h3>Qualifications &amp; Registrations</h3>
+                <p>Professional qualifications and clinic details</p>
+            </div>
+
+            <div class="doctor-credentials-grid">
+
+                <div class="doctor-credential-card">
+                    <div class="credential-icon">✓</div>
+                    <div>
+                        <h4>Professional Registration</h4>
+                        <p>U.P. State Medical Faculty, Lucknow</p>
+                        <p>Certificate No.: PHY 396</p>
+                        <p class="credential-note">Additional reference: 03960 — P.S.M.F., Lucknow</p>
+                    </div>
+                </div>
+
+                <div class="doctor-credential-card">
+                    <div class="credential-icon">✚</div>
+                    <div>
+                        <h4>Professional Experience</h4>
+                        <p>Senior Physiotherapist</p>
+                        <p>Lok Bandhu Rajnarayan Combined Hospital, Lucknow</p>
+                    </div>
+                </div>
+
+                <div class="doctor-credential-card">
+                    <div class="credential-icon">⌂</div>
+                    <div>
+                        <h4>Our Clinic</h4>
+                        <p>Prayash Health Care Physiotherapy Center</p>
+                        <p>Gomti Extension, Lucknow</p>
+                    </div>
+                </div>
+
+                <div class="doctor-credential-card">
+                    <div class="credential-icon">✦</div>
+                    <div>
+                        <h4>Diploma in Physiotherapy</h4>
+                        <p>Diploma in Physiotherapy &amp; Rehabilitation</p>
+                        <div class="credential-meta">
+                            <span><strong>Duration</strong>2 Years</span>
+                            <span><strong>Passing Year</strong>2006</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doctor-credential-card">
+                    <div class="credential-icon">✓</div>
+                    <div>
+                        <h4>Business Registration</h4>
+                        <p>Udyam Registration No.</p>
+                        <p>UDYAM-UP-50-0301596</p>
+                        <p>Enterprise Type: Micro</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- <div class="doctor-profile-footer">
+                <span>PERSONALISED PHYSIOTHERAPY CARE</span>
+                <a href="#appointment">Book an Appointment →</a>
+            </div> -->
+
+    </div>
+    </section>
+    <!-- End Doctor Profile Section -->
+
+
+    <section class="services" id="services">
+        <div class="services-container">
+
+            <div class="services-heading">
+                <span class="services-tag">WHAT WE OFFER</span>
+                <h2>Our Physiotherapy Services</h2>
+                <p>
+                    Personalised care and guidance to help you move
+                    more comfortably and work towards your recovery goals.
+                </p>
+            </div>
+
+            <div class="service-list">
+
+                <div class="service-card">
+                    <div class="service-icon">✚</div>
+                    <img src="{% static 'images/back-pain.jpg' %}"
+                        alt="Physiotherapy for pain management"
+                        class="service-card-image">
+                    <h3>Pain Management</h3>
+                    <p>
+                        Personalised physiotherapy support for pain,
+                        stiffness and movement difficulties.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">♡</div>
+                    <img src="{% static 'images/rehabilitation.jpg' %}"
+                        alt="Physical rehabilitation therapy"
+                        class="service-card-image">
+                                        <h3>Physical Rehabilitation</h3>
+                    <p>
+                        Guided rehabilitation to support recovery,
+                        strength and everyday mobility.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">➜</div>
+                    <img src="{% static 'images/mobility-exercise.jpg' %}"
+                        alt="Physiotherapy mobility exercises"
+                        class="service-card-image">
+
+                    <h3>Mobility Exercises</h3>
+                    <p>
+                        Guided exercises to help improve flexibility,
+                        movement and daily physical function.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+    <a
+        class="btn"
+        href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you!"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="position: fixed; right: 20px; bottom: 20px; z-index: 1000;"
+    >
+        WhatsApp Appointment
+    </a>
+    
+    <section class="services" id="contact-info">
+        <h2>Contact Our Clinic</h2>
+
+        <div class="service-list">
+            <div class="service-card">
+                <h3>Call Us</h3>
+                <p>Contact our clinic for appointment enquiries.</p>
+                <a class="btn" href="tel:919451989029">Call Now</a>
+            </div>
+
+            <div class="service-card">
+                <h3>WhatsApp</h3>
+                <p>Message us to enquire about an appointment.</p>
+                <a class="btn"
+                href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you!"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Message Us
+                </a>
+            </div>
+
+            <div class="service-card">
+                <h3>Clinic Address</h3>
+                <p>Visit our clinic for more information.</p>
+                <p>Address:H.N.48 Vigyaan Khand 3,Chota Bharwara,Gomti Extension Lucknow(Near SDSN Degree College)</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Treatment Gallery Section -->  
+    <section id="gallery" class="gallery-section">
+        <div class="gallery-heading">
+            <p class="gallery-subtitle">INSIDE PRAYASH HEALTH CARE</p>
+            <h2>Our Clinic &amp; Treatment Gallery</h2>
+            <p>
+                Explore our clinic, physiotherapy equipment and rehabilitation care.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+                <img src="{% static 'images/clinic-room-1.jpeg' %}"
+                    alt="Prayash Physiotherapy clinic treatment room">
+                <h3>Our Clinic</h3>
+                <p>A comfortable space for your recovery.</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{% static 'images/clinic-exterior.jpeg' %}"
+                    alt="Prayash Health Care clinic exterior">
+                <h3>Visit Our Clinic</h3>
+                <p>Find us at our clinic in Lucknow.</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{% static 'images/patient-treatment-1.jpeg' %}"
+                    alt="Physiotherapy treatment session">
+                <h3>Physiotherapy Care</h3>
+                <p>Personalised support for rehabilitation.</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{% static 'images/therapy-machine-1.jpeg' %}"
+                    alt="Physiotherapy treatment equipment">
+                <h3>Modern Equipment</h3>
+                <p>Equipment used in physiotherapy care.</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{% static 'images/patient-treatment-2.jpeg' %}"
+                    alt="Physiotherapist providing patient care">
+                <h3>Personalised Treatment</h3>
+                <p>Care focused on individual needs.</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{% static 'images/cupping-therapy.jpeg' %}"
+                    alt="Cupping therapy at the clinic">
+                <h3>Cupping Therapy</h3>
+                <p>A therapy option where clinically appropriate.</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- End Treatment Gallery -->
+
+    
+<!-- Patient Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-heading">
+            <span class="testimonials-tag">PATIENT FEEDBACK</span>
+            <h2>Your Experience Matters</h2>
+            <p>
+                We value every patient's experience and feedback
+                as we continue to improve our care.
+            </p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-icon">“</div>
+                <p>
+                    Your feedback helps us understand your experience
+                    and improve the care we provide.
+                </p>
+                <h3>Share Your Experience</h3>
+                <span>Patient Feedback</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-icon">♡</div>
+                <p>
+                    Every patient's journey is different.
+                    We welcome your honest feedback about our clinic.
+                </p>
+                <h3>Your Voice Matters</h3>
+                <span>Patient Feedback</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-icon">✦</div>
+                <p>
+                    Your suggestions help us make our physiotherapy
+                    services and patient experience better.
+                </p>
+                <h3>Help Us Improve</h3>
+                <span>Patient Feedback</span>
+            </div>
+        </div>
+    </section>
+    <!-- End Patient Testimonials -->
+
+
+ <!-- Clinic Timings Section -->
+    <section id="clinic-timings" class="clinic-timings">
+    <h2>🕒 Clinic Timings</h2>
+    <p>Your health, our priority</p>
+
+    <div class="timing-card">
+        <div>🌅 <strong>Morning</strong><br>10 AM – 1 PM</div>
+        <div>☕ <strong>Lunch Break</strong><br>1 PM – 2 PM</div>
+        <div>🌇 <strong>Evening</strong><br>2 PM – 7 PM</div>
+        <div class="closed">🔴 <strong>Sunday</strong><br>Clinic Closed</div>
+    </div>
+    </section>
+
+ <!-- Appointment Section -->
+    <section class="services" id="appointment">
+        <h2>Book an Appointment</h2>
+       
+        {% if messages %}
+            {% for message in messages %}
+                <div style="
+                    max-width: 550px;
+                    margin: 20px auto;
+                    padding: 16px;
+                    background-color: #e1f7f3;
+                    color: #155e52;
+                    border: 1px solid #a7e5d8;
+                    border-radius: 8px;
+                    text-align: center;
+                    font-weight: bold;
+                ">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <p style="margin-bottom: 25px;">
+            Fill in your details and our clinic will contact you.
+        </p>
+
+        <form action="{% url 'home' %}" method="post"
+            style="max-width: 550px; margin: auto; text-align: left;">
+             {% csrf_token %}
+
+            <label for="patient-name">Full Name</label>
+            <input type="text" id="patient-name" name="name"
+                placeholder="Enter your full name" required
+                style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+            <label for="patient-phone">Phone Number</label>
+            <input type="tel" id="patient-phone" name="phone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}" maxlength="10" required
+                style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+            <label for="patient-email">Email Address</label>
+            <input
+                type="email"
+                id="patient-email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+                style="width: 100%; padding: 12px; margin: 8px 0 18px;">    
+
+            <label for="appointment-date">Preferred Appointment Date</label>
+            <input type="date" id="appointment-date" name="date"
+                required
+                style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+            <label for="patient-message">Message (Optional)</label>
+            <textarea id="patient-message" name="message"
+                    placeholder="Tell us how we can help"
+                    rows="4"
+                    style="width: 100%; padding: 12px; margin: 8px 0 18px;"></textarea>
+
+            <button type="submit" class="btn"
+                    style="border: none; cursor: pointer;">
+                Request Appointment
+            </button>
+        </form>
+    </section>
+
+
+<!-- Footer Section -->
+    <footer id="contact" class="site-footer">
+        <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2>Prayash Healthcare Physiotherapy</h2>
+            <p>
+                Supporting your journey towards better movement,
+                mobility and recovery.
+            </p>
+
+            <div class="footer-social-icons">
+                <a href="https://www.instagram.com/prayashealthcarephysiotherapy?dlrf=ZzljbDZpMHJueDl4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/share/18v9vWxgAy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="mailto:Akhandshukla13@gmail.com"
+                aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:+919451989029">+91 9451989029</a>
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+            </p>
+
+            <p class="clinic-address">
+                H.N.48 Vigyaan Khand 3, Chota Bharwara,<br>
+                Gomti Extension, Lucknow<br>
+                (Near SDSN Degree College)
+            </p>
+
+            <div class="google-map-section">
+                <a
+                    class="footer-button"
+                    href="https://www.google.com/maps/search/?api=1&query=Prayas%20Healthcare%20Physiotherapy%20Centre%2C%20Vigyaan%20Khand%203%2C%20Lucknow"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 Prayash Healthcare Physiotherapy.
+                All rights reserved.
+            </p>
+        </div>
+        </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+

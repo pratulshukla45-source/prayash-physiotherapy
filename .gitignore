@@ -30,3 +30,5 @@ config/settings_backup.py
 
 # Old homepage backup
 core/templates/core/home_backup.html
+# Local production backup
+config/settings_before_production.py

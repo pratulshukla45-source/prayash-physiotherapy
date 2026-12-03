@@ -3020,3 +3020,285 @@ button {
         pointer-events: auto;
     }
 }
+/* Floating WhatsApp Button */
+.floating-whatsapp {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 99999;
+    transition: transform 0.2s ease;
+}
+
+.floating-whatsapp:hover {
+    transform: scale(1.1);
+    color: #ffffff;
+}
+/* Floating Doctor Contact Button */
+.floating-call {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #087f8c;
+    color: #ffffff;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    z-index: 99998;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.floating-call:hover {
+    transform: scale(1.05);
+    background: #066b75;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .floating-call {
+        left: 12px;
+        bottom: 18px;
+        padding: 12px 14px;
+        font-size: 13px;
+        gap: 7px;
+    }
+}
+
+/* Floating Contact Menu */
+.floating-contact {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    z-index: 99998;
+}
+
+.floating-contact .floating-call {
+    position: static;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.contact-options {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 0;
+    min-width: 210px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    flex-direction: column;
+    gap: 5px;
+}
+
+.contact-options:not([hidden]) {
+    display: flex;
+}
+
+.contact-options[hidden] {
+    display: none;
+}
+
+.contact-options a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    color: #243447;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.contact-options a:hover {
+    background: #e1f7f3;
+    color: #087f8c;
+}
+
+@media (max-width: 600px) {
+    .floating-contact {
+        left: 12px;
+        bottom: 18px;
+    }
+}
+
+/* HOME HERO AUTOMATIC PHOTO SLIDER */
+.hero-slider {
+    position: relative;
+}
+
+.hero-slider-image {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.hero-slider-image.is-fading {
+    opacity: 0;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    color: #087f8c;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+.slider-prev {
+    left: 12px;
+}
+
+.slider-next {
+    right: 12px;
+}
+
+.slider-arrow:hover {
+    background: #087f8c;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+}
+/* HERO SLIDER - IMPROVED PHOTO SIZE */
+.hero-image-container.hero-slider {
+    flex: 0 1 440px;
+    width: 100%;
+    max-width: 440px;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 14px 32px rgba(18, 59, 70, 0.18);
+}
+
+.hero-image-container.hero-slider .hero-slider-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+@media (max-width: 768px) {
+    .hero-image-container.hero-slider {
+        flex: none;
+        width: 100%;
+        max-width: 420px;
+        height: 280px;
+        margin: 0 auto;
+    }
+}
+
+/* FINAL HERO IMAGE SIZE AND ALIGNMENT */
+.hero-image-container.hero-slider {
+    flex: 0 1 500px;
+    width: 100%;
+    max-width: 500px;
+    height: 360px;
+    margin-left: auto;
+    border-radius: 22px;
+}
+
+.hero-image-container.hero-slider .hero-slider-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+@media (max-width: 1100px) {
+    .hero-image-container.hero-slider {
+        flex-basis: 430px;
+        max-width: 430px;
+        height: 330px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-image-container.hero-slider {
+        flex: none;
+        width: 100%;
+        max-width: 420px;
+        height: 280px;
+        margin: 0 auto;
+    }
+}
+
+/* CENTER ALIGNMENT - ABOUT FEATURE CARD ICONS */
+.feature-card .feature-icon {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* CENTER ABOUT SECTION ICONS */
+.about-features .about-card {
+    text-align: center !important;
+}
+
+.about-features .about-icon {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto 18px !important;
+}
+
+/* PREMIUM BACKGROUND - WATCH OUR PHYSIOTHERAPY SERVICES */
+#physio-video {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(255,255,255,0.9), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(8,127,140,0.13), transparent 35%),
+        linear-gradient(135deg, #e4f7f3 0%, #edf5ff 50%, #e2f4f1 100%);
+    padding: 75px 8%;
+}
+
+#physio-video .services-container {
+    position: relative;
+    z-index: 1;
+}
+
+#physio-video .services-heading h2 {
+    color: #123b46;
+}
+
+#physio-video .services-heading p {
+    color: #526b70;
+}
+
+#physio-video .services-tag {
+    color: #087f8c;
+}

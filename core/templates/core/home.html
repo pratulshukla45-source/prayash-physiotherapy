@@ -9,11 +9,16 @@
     <title>Prayash Healthcare Physiotherapy</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-     
+
 </head>
 
 
 <body>
+      <div id="fb-root"></div>
+
+    <script async defer
+        src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.2">
+    </script>
     <nav class="navbar">
         <div class="logo">
             <img src="{% static 'images/clinic-logo.jpeg' %}" alt="Prayash Physiotherapy">
@@ -35,12 +40,12 @@
             <a href="#gallery">Gallery</a>
             <a href="#testimonials">Reviews</a>
             <a href="#contact-info">Contact</a>
-            <a href="#appointment">Appointment</a>
+            <a href="#booking-form">Appointment</a>
             <a href="{% url 'doctor_login' %}">Doctor Login</a>
         </div>
     </nav>
 
-    
+
     <section class="hero" id="home">
         <div class="hero-content">
             <h1>Move Better. Feel Better. Live Better.</h1>
@@ -51,16 +56,23 @@
                 improved mobility and recovery.
             </p>
 
-            <a class="btn" href="#appointment">Book an Appointment</a>
+            <a class="btn" href="#booking-form">Book an Appointment</a>
         </div>
 
-        <div class="hero-image-container">
-            <img
-                src="{% static 'images/therapist.jpeg' %}"
-                alt="Prayash Physiotherapy mein patient ka treatment"
-                class="hero-image"
-            >
-        </div>
+        <div class="hero-image-container hero-slider">
+    <img
+        id="heroSliderImage"
+        src="{% static 'images/clinic-room-1.jpeg' %}"
+        alt="Prayash Physiotherapy clinic"
+        class="hero-image hero-slider-image"
+    >
+    <button type="button" class="slider-arrow slider-prev" id="heroPrev" aria-label="Previous photo">
+        &#10094;
+    </button>
+    <button type="button" class="slider-arrow slider-next" id="heroNext" aria-label="Next photo">
+        &#10095;
+    </button>
+</div>
     </section>
 
        <section class="about-section" id="about">
@@ -97,7 +109,7 @@
     </p>
 </div>
 
-   
+
     <div class="about-features">
         <div class="about-card">
             <div class="about-icon" aria-hidden="true">💙</div>
@@ -132,8 +144,8 @@
     </section>
 
 
-    
-   
+
+
     <!-- Doctor Profile Section -->
     <section class="doctor-profile-section" id="doctor">
         <div class="doctor-profile-container">
@@ -227,12 +239,13 @@
 
             <!-- <div class="doctor-profile-footer">
                 <span>PERSONALISED PHYSIOTHERAPY CARE</span>
-                <a href="#appointment">Book an Appointment →</a>
+                <a href="#booking-form">Book an Appointment →</a>
             </div> -->
 
     </div>
     </section>
     <!-- End Doctor Profile Section -->
+     <section class="services" id="services"></section>
 
 
     <section class="services" id="services">
@@ -290,47 +303,145 @@
         </div>
     </section>
 
-    
-    <a
-        class="btn"
-        href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you!"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="position: fixed; right: 20px; bottom: 20px; z-index: 1000;"
-    >
-        WhatsApp Appointment
-    </a>
-    
-    <section class="services" id="contact-info">
-        <h2>Contact Our Clinic</h2>
 
-        <div class="service-list">
-            <div class="service-card">
-                <h3>Call Us</h3>
-                <p>Contact our clinic for appointment enquiries.</p>
-                <a class="btn" href="tel:919451989029">Call Now</a>
+        <!-- Physiotherapy Video Section -->
+<section class="services" id="physio-video">
+    <div class="services-container">
+
+        <div class="services-heading">
+            <span class="services-tag">MEET YOUR PHYSIOTHERAPIST</span>
+            <h2>Watch Our Physiotherapy Services</h2>
+            <p>
+                Learn about our physiotherapy care and treatments
+                with Dr. Akhand Shukla.
+            </p>
+        </div>
+
+       <div style="max-width: 380px; width: 100%; margin: 25px auto;">
+            <div class="fb-video"
+                data-href="https://www.facebook.com/reel/1149062664355330"
+                data-width="380"
+                data-show-text="false"
+                data-allowfullscreen="true">
+            </div>
+        </div>
+
+                <div style="max-width: 380px; width: 100%; margin: 25px auto;">
+            <div class="fb-video"
+                data-href="https://www.facebook.com/prayasphysiolko/videos/530860730011318/"
+                data-width="380"
+                data-show-text="false"
+                data-allowfullscreen="true">
+            </div>
+        </div>
+<h3 style="text-align:center;">Dr. Akhand Shukla</h3>
+        <p style="text-align:center;">
+            Consultant Physiotherapist
+        </p>
+
+        <p style="text-align:center;">
+            Kamar aur gardan ka dard, ghutne ka dard,
+            Sciatica, Neuralgia aur Paralysis Rehabilitation.
+        </p>
+
+        <div style="display:flex; justify-content:center;
+                    flex-wrap:wrap; gap:15px; margin:25px auto;">
+
+            <a class="btn" href="tel:+919451989029">
+                <i class="fa-solid fa-phone"></i>
+                Call Doctor
+            </a>
+            <a class="btn" href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you%21" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp Doctor
+            </a>
+        </div>
+        </div>
+    </section>
+
+    <!-- Contact Our Clinic Section -->
+<section id="contact-info" style="
+    background: #eaf7f5;
+    padding: 75px 20px;
+">
+    <div style="max-width: 1100px; margin: auto;">
+
+        <h2 style="
+            text-align: center;
+            color: #123b46;
+            font-size: clamp(28px, 3.5vw, 42px);
+            margin-bottom: 45px;
+        ">
+            Contact Our Clinic
+        </h2>
+
+        <div style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        ">
+
+            <div style="
+                background: #ffffff;
+                padding: 30px;
+                border-radius: 25px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            ">
+                <h3 style="color:#087f72; font-size:27px; margin-bottom:20px;">
+                    <i class="fa-solid fa-phone"></i> Call Us
+                </h3>
+                <p style="color:#52666c; line-height:1.7;">
+                    Contact our clinic for appointment enquiries.
+                </p>
+                <a href="tel:+919451989029" class="btn"
+                   style="display:inline-block; margin-top:12px;">
+                    Call Now
+                </a>
             </div>
 
-            <div class="service-card">
-                <h3>WhatsApp</h3>
-                <p>Message us to enquire about an appointment.</p>
-                <a class="btn"
-                href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you!"
-                target="_blank"
-                rel="noopener noreferrer">
+            <div style="
+                background: #ffffff;
+                padding: 30px;
+                border-radius: 25px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            ">
+                <h3 style="color:#087f72; font-size:27px; margin-bottom:20px;">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </h3>
+                <p style="color:#52666c; line-height:1.7;">
+                    Message us to enquire about an appointment.
+                </p>
+                <a href="https://wa.me/919451989029"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn" style="display:inline-block; margin-top:12px;">
                     Message Us
                 </a>
             </div>
 
-            <div class="service-card">
-                <h3>Clinic Address</h3>
-                <p>Visit our clinic for more information.</p>
-                <p>Address:H.N.48 Vigyaan Khand 3,Chota Bharwara,Gomti Extension Lucknow(Near SDSN Degree College)</p>
+            <div style="
+                background: #ffffff;
+                padding: 30px;
+                border-radius: 25px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            ">
+                <h3 style="color:#087f72; font-size:27px; margin-bottom:20px;">
+                    <i class="fa-solid fa-location-dot"></i> Clinic Address
+                </h3>
+                <p style="color:#52666c; line-height:1.8;">
+                    Visit our clinic for more information.
+                </p>
+                <p style="color:#52666c; line-height:1.8; margin-top:8px;">
+                    <strong>Address:</strong>
+                    H.N.48 Vigyaan Khand 3, Chota Bharwara,
+                    Gomti Extension, Lucknow
+                    (Near SDSN Degree College)
+                </p>
             </div>
+
         </div>
-    </section>
-    
-    <!-- Treatment Gallery Section -->  
+    </div>
+</section>
+<!-- Treatment Gallery Section -->
     <section id="gallery" class="gallery-section">
         <div class="gallery-heading">
             <p class="gallery-subtitle">INSIDE PRAYASH HEALTH CARE</p>
@@ -388,7 +499,7 @@
     </section>
     <!-- End Treatment Gallery -->
 
-    
+
 <!-- Patient Testimonials Section -->
     <section class="testimonials-section" id="testimonials">
         <div class="testimonials-heading">
@@ -448,75 +559,260 @@
     </div>
     </section>
 
- <!-- Appointment Section -->
-    <section class="services" id="appointment">
-        <h2>Book an Appointment</h2>
-       
-        {% if messages %}
-            {% for message in messages %}
-                <div style="
-                    max-width: 550px;
-                    margin: 20px auto;
-                    padding: 16px;
-                    background-color: #e1f7f3;
-                    color: #155e52;
-                    border: 1px solid #a7e5d8;
-                    border-radius: 8px;
-                    text-align: center;
-                    font-weight: bold;
-                ">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
 
-        <p style="margin-bottom: 25px;">
-            Fill in your details and our clinic will contact you.
-        </p>
+<!-- Doctor Consultation Section -->
+<section class="services" id="appointment">
 
-        <form action="{% url 'home' %}" method="post"
-            style="max-width: 550px; margin: auto; text-align: left;">
-             {% csrf_token %}
+    <!-- Doctor Information Card -->
+    <div style="max-width: 850px; margin: auto; padding: 20px;">
+<!-- Premium Doctor Consultation Card -->
+<style>
+.doctor-consultation-card {
+    max-width: 810px;
+    margin: 20px auto 35px;
+    padding: 35px 28px;
+    background: linear-gradient(135deg, #e1f7f3 0%, #f3fbff 100%);
+    border: 1px solid #c8eae4;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(8, 127, 140, 0.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.doctor-consultation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(8, 127, 140, 0.18);
+}
+.doctor-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #087f8c;
+    color: white;
+    border-radius: 50%;
+    font-size: 34px;
+    box-shadow: 0 6px 16px rgba(8, 127, 140, .22);
+}
+.doctor-consultation-card h3 {
+    color: #173f46;
+    font-size: 27px;
+    margin: 8px 0;
+}
+.doctor-designation {
+    color: #087f8c;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+.doctor-qualifications {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 18px 0;
+}
+.doctor-qualifications span {
+    background: white;
+    color: #087f8c;
+    border: 1px solid #c8eae4;
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.doctor-details {
+    color: #526b70;
+    line-height: 1.8;
+    margin: 12px auto;
+    max-width: 650px;
+}
+.doctor-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 24px;
+}
+.doctor-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 22px;
+    border-radius: 11px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.doctor-actions a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(0,0,0,.16);
+    color: white;
+}
+.doctor-call { background: #087f8c; }
+.doctor-whatsapp { background: #20b968; }
 
-            <label for="patient-name">Full Name</label>
-            <input type="text" id="patient-name" name="name"
-                placeholder="Enter your full name" required
-                style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+@media(max-width: 600px) {
+    .doctor-consultation-card {
+        padding: 27px 17px;
+        margin: 15px auto 25px;
+    }
+    .doctor-consultation-card h3 { font-size: 23px; }
+    .doctor-actions { flex-direction: column; }
+    .doctor-actions a { width: 100%; box-sizing: border-box; }
+}
+</style>
 
-            <label for="patient-phone">Phone Number</label>
-            <input type="tel" id="patient-phone" name="phone"
-                placeholder="Enter your phone number"
-                pattern="[0-9]{10}" maxlength="10" required
-                style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+<div style="text-align:center; margin:15px auto 22px;">
+    <h2 style="
+    color: #123b46;
+    font-size: clamp(28px, 3.5vw, 42px);
+    line-height: 1.25;
+    margin: 0 0 16px;
+">
+    DOCTOR CONSULTATION
+</h2>
+</div>
+<div class="doctor-consultation-card">
 
-            <label for="patient-email">Email Address</label>
-            <input
-                type="email"
-                id="patient-email"
-                name="email"
-                placeholder="Enter your email address"
-                autocomplete="email"
-                required
-                style="width: 100%; padding: 12px; margin: 8px 0 18px;">    
+    <div class="doctor-icon">
+        <i class="fa-solid fa-user-doctor"></i>
+    </div>
 
-            <label for="appointment-date">Preferred Appointment Date</label>
-            <input type="date" id="appointment-date" name="date"
-                required
-                style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+    <h3>Dr. Akhand Shukla</h3>
 
-            <label for="patient-message">Message (Optional)</label>
-            <textarea id="patient-message" name="message"
-                    placeholder="Tell us how we can help"
+    <div class="doctor-designation">
+        Consultant Physiotherapist
+    </div>
+
+    <p class="doctor-details">
+        Get professional guidance for your physiotherapy,
+        pain management and rehabilitation needs.
+    </p>
+
+    <div class="doctor-qualifications">
+        <span><i class="fa-solid fa-graduation-cap"></i> D.P.T.</span>
+        <span><i class="fa-solid fa-graduation-cap"></i> B.P.T.</span>
+        <span><i class="fa-solid fa-graduation-cap"></i> M.P.T. (Ortho)</span>
+    </div>
+
+    <p class="doctor-details">
+        <i class="fa-solid fa-certificate"></i>
+        P.S.M.F. Registered Physiotherapist, Lucknow
+        (Registration No. 03960)
+    </p>
+
+    <p class="doctor-details">
+        <i class="fa-solid fa-hospital"></i>
+        Senior Physiotherapist at Lok Bandhu Rajnarayan
+        Combined Hospital, Lucknow
+    </p>
+
+    <div class="doctor-actions">
+
+        <a class="doctor-call" href="tel:+919451989029">
+            <i class="fa-solid fa-phone"></i>
+            Call for Consultation
+        </a>
+
+        <a class="doctor-whatsapp"
+           href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you%21"
+           target="_blank"
+           rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            WhatsApp Doctor
+        </a>
+
+    </div>
+</div>
+    <div style="max-width: 850px; margin: auto; padding: 20px;">
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span style="color: #087f8c; font-weight: bold;">
+                PERSONALIZED PHYSIOTHERAPY CARE
+            </span>
+
+            <h2 id="booking-form" style="margin: 12px 0;">
+                Book an Appointment
+            </h2>
+
+            <p>
+                Fill in the form below to request your physiotherapy appointment.
+                Our clinic will contact you to confirm your appointment.
+            </p>
+        </div>
+
+        <div style="
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        ">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="
+                        margin: 20px auto;
+                        padding: 16px;
+                        background-color: #e1f7f3;
+                        color: #155e52;
+                        border: 1px solid #a7e5d8;
+                        border-radius: 8px;
+                        text-align: center;
+                        font-weight: bold;
+                    ">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form action="{% url 'home' %}" method="post"
+                  style="max-width: 550px; margin: auto; text-align: left;">
+
+                {% csrf_token %}
+
+                <label for="patient-name">Full Name</label>
+                <input type="text" id="patient-name" name="name"
+                    placeholder="Enter your full name" required
+                    style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+                <label for="patient-phone">Phone Number</label>
+                <input type="tel" id="patient-phone" name="phone"
+                    placeholder="Enter your 10-digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required
+                    style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+                <label for="patient-email">Email Address</label>
+                <input type="email" id="patient-email" name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email" required
+                    style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+                <label for="appointment-date">Preferred Appointment Date</label>
+                <input type="date" id="appointment-date" name="date"
+                    required
+                    style="width: 100%; padding: 12px; margin: 8px 0 18px;">
+
+                <label for="patient-message">Message</label>
+                <textarea id="patient-message" name="message"
+                    placeholder="Enter your message"
                     rows="4"
                     style="width: 100%; padding: 12px; margin: 8px 0 18px;"></textarea>
 
-            <button type="submit" class="btn"
-                    style="border: none; cursor: pointer;">
-                Request Appointment
-            </button>
-        </form>
-    </section>
+                <button type="submit" class="btn"
+                    style="border: none; cursor: pointer; width: 100%;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Request Appointment
+                </button>
 
+            </form>
+        </div>
+
+    </div>
+</section>
 
 <!-- Footer Section -->
     <footer id="contact" class="site-footer">
@@ -590,6 +886,111 @@
         </div>
         </footer>
     <script src="{% static 'js/script.js' %}"></script>
+    <!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team%2C%0A%0AI%20would%20like%20to%20book%20a%20physiotherapy%20appointment.%20Please%20let%20me%20know%20the%20available%20dates%20and%20time%20slots.%0A%0AThank%20you%21"
+   class="floating-whatsapp"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with us on WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+<!-- Floating Get in Touch Button -->
+<!-- Floating Get in Touch Button -->
+<div class="floating-contact">
+
+    <button type="button"
+            class="floating-call"
+            id="contactToggle"
+            aria-expanded="false"
+            aria-controls="contactOptions">
+        <i class="fa-solid fa-phone"></i>
+        <span>Get in Touch</span>
+    </button>
+
+    <div class="contact-options" id="contactOptions" hidden>
+        <a href="tel:+919451989029">
+            <i class="fa-solid fa-phone"></i>
+            Call Doctor
+        </a>
+
+        <a href="https://wa.me/919451989029?text=Hello%20Prayash%20Healthcare%20Physiotherapy%20Team"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            WhatsApp Message
+        </a>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("contactToggle");
+    const options = document.getElementById("contactOptions");
+
+    if (!toggle || !options) return;
+
+    toggle.addEventListener("click", function () {
+        options.hidden = !options.hidden;
+        toggle.setAttribute("aria-expanded", !options.hidden);
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".floating-contact")) {
+            options.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const image = document.getElementById("heroSliderImage");
+    const next = document.getElementById("heroNext");
+    const prev = document.getElementById("heroPrev");
+
+    if (!image || !next || !prev) return;
+
+    const slides = [
+        "{% static 'images/clinic-room-1.jpeg' %}",
+        "{% static 'images/clinic-exterior.jpeg' %}",
+        "{% static 'images/patient-treatment-1.jpeg' %}",
+        "{% static 'images/patient-treatment-2.jpeg' %}"
+    ];
+
+    const descriptions = [
+        "Prayash Physiotherapy clinic",
+        "Prayash Healthcare clinic exterior",
+        "Physiotherapy treatment session",
+        "Personalised physiotherapy patient care"
+    ];
+
+    let current = 0;
+
+    function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        image.classList.add("is-fading");
+
+        setTimeout(function () {
+            image.src = slides[current];
+            image.alt = descriptions[current];
+            image.classList.remove("is-fading");
+        }, 300);
+    }
+
+    next.addEventListener("click", function () {
+        showSlide(current + 1);
+    });
+
+    prev.addEventListener("click", function () {
+        showSlide(current - 1);
+    });
+
+    setInterval(function () {
+        showSlide(current + 1);
+    }, 2000);
+});
+</script>
 </body>
 </html>
-

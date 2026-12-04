@@ -25,3 +25,27 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+// FLOATING PAGE SCROLL ARROWS
+document.addEventListener("DOMContentLoaded", function () {
+    const downButton = document.getElementById("scrollToBottom");
+    const upButton = document.getElementById("scrollToTop");
+
+    if (downButton) {
+        downButton.addEventListener("click", function () {
+            window.scrollTo({
+                top: document.documentElement.scrollHeight,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    if (upButton) {
+        upButton.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+});

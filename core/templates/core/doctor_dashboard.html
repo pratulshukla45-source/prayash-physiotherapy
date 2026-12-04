@@ -153,17 +153,258 @@
             text-decoration: none;
         }
 
+    
+        /* Compact appointment status controls */
+        .table-wrap tbody td form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+            margin: 0;
+        }
+
+        .table-wrap tbody td select {
+            width: 125px;
+            min-width: 125px;
+            padding: 9px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: normal;
+        }
+
+        .table-wrap tbody td form button {
+            padding: 9px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: #087f8c;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+    
+        /* Dashboard notification bell */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-menu {
+            position: relative;
+        }
+
+        .notification-trigger {
+            position: relative;
+            width: 44px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 23px;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: #dc2626;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .notification-panel {
+            position: absolute;
+            top: 52px;
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            max-height: 420px;
+            overflow-y: auto;
+            padding: 15px;
+            background: white;
+            color: #243447;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+            z-index: 1000;
+        }
+
+        .notification-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .notification-heading strong {
+            font-size: 16px;
+        }
+
+        .mark-all-button {
+            border: 0;
+            background: transparent;
+            color: #087f8c;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .notification-item {
+            padding: 12px;
+            margin-bottom: 9px;
+            border-radius: 8px;
+            background: #f1f8f8;
+            border-left: 4px solid #087f8c;
+        }
+
+        .notification-item.unread {
+            background: #e5f4f4;
+        }
+
+        .notification-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .notification-item p {
+            margin: 0 0 7px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .notification-item small {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .mark-read-button {
+            display: block;
+            margin-top: 8px;
+            padding: 6px 10px;
+            border: 0;
+            border-radius: 5px;
+            background: #087f8c;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .no-notifications {
+            padding: 18px 8px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .header-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .notification-panel {
+                right: 0;
+            }
+        }
+
+    
+        .browser-alert-status {
+            display: none;
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            max-width: 320px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #243447;
+            color: white;
+            font-size: 13px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            z-index: 2000;
+        }
+
     </style>
 </head>
 
 <body>
     <header>
-        <h1>Prayash Healthcare — Doctor Dashboard</h1>
+        <h1>Prayash Healthcare &mdash; Doctor Dashboard</h1>
 
-        <form method="post" action="{% url 'doctor_logout' %}">
-            {% csrf_token %}
-            <button class="logout-button" type="submit">Logout</button>
-        </form>
+        <div class="header-actions">
+            <button type="button" id="enable-browser-notifications" class="logout-button">
+                Enable Browser Alerts
+            </button>
+
+            <details class="notification-menu">
+                <summary class="notification-trigger" aria-label="Notifications">
+                    &#128276;
+                    <span id="notification-count" class="notification-count"
+                          style="{% if not unread_notifications_count %}display:none;{% endif %}">{{ unread_notifications_count|default:0 }}</span>
+                </summary>
+
+                <div class="notification-panel">
+                    <div class="notification-heading">
+                        <strong>Notifications</strong>
+                        <form method="post" action="{% url 'mark_all_notifications_read' %}"
+                              class="js-notification-form"
+                              style="{% if not unread_notifications_count %}display:none;{% endif %}">
+                            {% csrf_token %}
+                            <button type="submit" class="mark-all-button">Mark All as Read</button>
+                        </form>
+                    </div>
+
+                    {% for notification in notifications %}
+                        <div class="notification-item {% if not notification.is_read %}unread{% endif %}">
+                            <strong>
+                                {% if notification.notification_type == "Appointment" %}
+                                    &#128197;
+                                {% else %}
+                                    &#11088;
+                                {% endif %}
+                                {{ notification.title }}
+                            </strong>
+                            <p>{{ notification.message }}</p>
+                            <small>{{ notification.created_at|date:"d M Y, h:i A" }}</small>
+
+                            {% if not notification.is_read %}
+                                <form method="post" action="{% url 'mark_notification_read' notification.id %}"
+                                      class="js-notification-form">
+                                    {% csrf_token %}
+                                    <button type="submit" class="mark-read-button">Mark as Read</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <div class="no-notifications">No notifications yet.</div>
+                    {% endfor %}
+                </div>
+            </details>
+
+            <form method="post" action="{% url 'doctor_logout' %}">
+                {% csrf_token %}
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </div>
     </header>
 
     <main>
@@ -235,9 +476,11 @@
 
             {% if messages %}
                 {% for message in messages %}
-                    <div class="status-alert">
+                    {% if "review" not in message.tags %}
+                        <div class="status-alert">
                         {{ message }}
                     </div>
+                    {% endif %}
                 {% endfor %}
             {% endif %}
 
@@ -259,7 +502,7 @@
                     <tr>
                         <td>{{ appointment.name }}</td>
                         <td>{{ appointment.phone }}</td>
-                        <td>{{ appointment.email|default:"—" }}</td>
+                        <td>{{ appointment.email|default:"&mdash;" }}</td>
                         <td>{{ appointment.date|date:"d M Y" }}</td>
                         <td>{{ appointment.message|default:"No message"|truncatechars:60 }}</td>
                         <td class="status {{ appointment.status }}">
@@ -290,7 +533,300 @@
                     {% endfor %}
                 </tbody>
             </table>
+
+        <!-- Review Management Section -->
+        <section class="table-wrap" id="review-management">
+            <h2>Patient Review Management</h2>
+            {% if messages %}
+                {% for message in messages %}
+                    {% if "review" in message.tags %}
+                        <div class="status-alert">{{ message }}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+
+            <div class="cards">
+                <div class="card">
+                    <p>Pending Reviews</p>
+                    <strong>{{ pending_reviews.count }}</strong>
+                </div>
+
+                <div class="card">
+                    <p>Approved Reviews</p>
+                    <strong>{{ approved_reviews_count }}</strong>
+                </div>
+
+                <div class="card">
+                    <p>Rejected Reviews</p>
+                    <strong>{{ rejected_reviews_count }}</strong>
+                </div>
+            </div>
+
+            <h3>Reviews Waiting for Approval</h3>
+
+            {% for review in pending_reviews %}
+                <div class="review-admin-card"
+                     style="border:1px solid #ddd; padding:18px; margin:15px 0; border-radius:10px;">
+
+                    <h3>{{ review.patient_name }}</h3>
+
+                    <p>
+                        <strong>Rating:</strong>
+                        {{ review.rating }}/5
+                    </p>
+
+                    <p>{{ review.review }}</p>
+
+                    <small>
+                        Submitted: {{ review.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+
+                        <form method="POST"
+                              action="{% url 'update_review_status' review.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="Approved">
+                            <button type="submit"
+                                    style="background:#16a34a; color:white; padding:9px 16px; border:0; border-radius:6px; cursor:pointer;">
+                                Approve
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'update_review_status' review.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="Rejected">
+                            <button type="submit"
+                                    style="background:#dc2626; color:white; padding:9px 16px; border:0; border-radius:6px; cursor:pointer;">
+                                Reject
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            {% empty %}
+                <p>No pending patient reviews right now.</p>
+            {% endfor %}
         </section>
-    </main>
+        <!-- End Review Management -->
+
+        </main>
+
+    <div id="browser-alert-status" class="browser-alert-status" role="status"></div>
+
+    <script>
+    (() => {
+        const enableButton = document.getElementById("enable-browser-notifications");
+        const statusBox = document.getElementById("browser-alert-status");
+
+        if (!enableButton || !("Notification" in window)) {
+            if (enableButton) {
+                enableButton.disabled = true;
+                enableButton.textContent = "Browser Alerts Unavailable";
+            }
+            return;
+        }
+
+        let lastNotificationId = Number("{{ latest_notification_id|default:0 }}");
+        let polling = false;
+        let unreadCount = Number("{{ unread_notifications_count|default:0 }}");
+        const notificationCountBadge = document.getElementById("notification-count");
+
+        function updateNotificationCount() {
+            notificationCountBadge.textContent = unreadCount;
+            notificationCountBadge.style.display = unreadCount > 0 ? "flex" : "none";
+        }
+
+        const notificationPanel = document.querySelector(".notification-panel");
+        const markReadUrlTemplate = "{% url 'mark_notification_read' 0 %}";
+        const csrfToken = "{{ csrf_token }}";
+
+        if (notificationPanel) {
+            notificationPanel.addEventListener("submit", async (event) => {
+                const form = event.target.closest("form.js-notification-form");
+                if (!form) return;
+
+                event.preventDefault();
+
+                const isMarkAll = form.action.includes("notifications/read-all");
+                const card = form.closest(".notification-item");
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: "POST",
+                        body: new FormData(form),
+                        credentials: "same-origin",
+                        headers: {"X-Requested-With": "XMLHttpRequest"}
+                    });
+
+                    if (!response.ok) {
+                        showStatus("Could not update notification. Please try again.");
+                        return;
+                    }
+
+                    const result = await response.json();
+                    if (!result.success) return;
+
+                    if (isMarkAll) {
+                        notificationPanel.querySelectorAll(".notification-item").forEach(item => {
+                            item.classList.remove("unread");
+                            item.querySelector("form.js-notification-form")?.remove();
+                        });
+                        unreadCount = 0;
+                        form.style.display = "none";
+                        showStatus("All notifications marked as read.");
+                    } else if (card) {
+                        card.classList.remove("unread");
+                        form.remove();
+                        unreadCount = Math.max(0, unreadCount - 1);
+                        showStatus("Notification marked as read.");
+                    }
+
+                    updateNotificationCount();
+                } catch (error) {
+                    console.error("Notification read update failed:", error);
+                    showStatus("Could not update notification. Please try again.");
+                }
+            });
+        }
+
+        function showStatus(message) {
+            statusBox.textContent = message;
+            statusBox.style.display = "block";
+            window.setTimeout(() => {
+                statusBox.style.display = "none";
+            }, 4000);
+        }
+
+        function updateButton() {
+            if (Notification.permission === "granted") {
+                enableButton.textContent = "Browser Alerts Enabled";
+                enableButton.disabled = true;
+            } else if (Notification.permission === "denied") {
+                enableButton.textContent = "Browser Alerts Blocked";
+                enableButton.disabled = true;
+            }
+        }
+
+        enableButton.addEventListener("click", async () => {
+            try {
+                const permission = await Notification.requestPermission();
+                updateButton();
+
+                if (permission === "granted") {
+                    showStatus("Browser notifications enabled.");
+                } else {
+                    showStatus("Notification permission was not granted.");
+                }
+            } catch (error) {
+                showStatus("Could not enable browser notifications.");
+            }
+        });
+
+        updateButton();
+
+        async function checkForNotifications() {
+            if (polling || document.hidden) return;
+            polling = true;
+
+            try {
+                const response = await fetch(
+                    "{% url 'browser_notifications' %}?after=" + lastNotificationId,
+                    {
+                        method: "GET",
+                        credentials: "same-origin",
+                        headers: {"X-Requested-With": "XMLHttpRequest"}
+                    }
+                );
+
+                if (!response.ok) return;
+
+                const result = await response.json();
+
+                for (const item of result.notifications) {
+                    lastNotificationId = Math.max(lastNotificationId, item.id);
+
+                    unreadCount++;
+                    updateNotificationCount();
+
+                    // Add the new notification at the top of the dropdown
+                    const panel = document.querySelector(".notification-panel");
+                    if (panel) {
+                        const emptyMessage = panel.querySelector(".no-notifications");
+                        if (emptyMessage) emptyMessage.remove();
+
+                        const card = document.createElement("div");
+                        card.className = "notification-item unread";
+
+                        const heading = document.createElement("strong");
+                        heading.textContent = (item.type === "Appointment" ? "?? " : "? ") + item.title;
+
+                        const message = document.createElement("p");
+                        message.textContent = item.message;
+
+                        const time = document.createElement("small");
+                        time.textContent = item.created_at || "";
+
+                        card.append(heading, message, time);
+
+                        const readForm = document.createElement("form");
+                        readForm.method = "POST";
+                        readForm.action = markReadUrlTemplate.replace("/0/", "/" + item.id + "/");
+                        readForm.className = "js-notification-form";
+
+                        const csrfInput = document.createElement("input");
+                        csrfInput.type = "hidden";
+                        csrfInput.name = "csrfmiddlewaretoken";
+                        csrfInput.value = csrfToken;
+
+                        const readButton = document.createElement("button");
+                        readButton.type = "submit";
+                        readButton.className = "mark-read-button";
+                        readButton.textContent = "Mark as Read";
+
+                        readForm.append(csrfInput, readButton);
+                        card.appendChild(readForm);
+
+                        const markAllForm = panel.querySelector(".notification-heading form");
+                        if (markAllForm) markAllForm.style.display = "block";
+
+                        const firstCard = panel.querySelector(".notification-item");
+                        const markAllForm = panel.querySelector(".notification-heading").nextElementSibling;
+
+                        if (firstCard) {
+                            panel.insertBefore(card, firstCard);
+                        } else {
+                            panel.appendChild(card);
+                        }
+                    }
+
+                    if (Notification.permission === "granted") {
+                        const alert = new Notification(item.title, {
+                            body: item.message,
+                            tag: "clinic-notification-" + item.id
+                        });
+
+                        alert.onclick = () => {
+                            window.focus();
+                            alert.close();
+                        };
+                    }
+                }
+            } catch (error) {
+                console.error("Browser notification check failed:", error);
+            } finally {
+                polling = false;
+            }
+        }
+
+        window.setInterval(checkForNotifications, 15000);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) checkForNotifications();
+        });
+    })();
+    </script>
+
 </body>
 </html>

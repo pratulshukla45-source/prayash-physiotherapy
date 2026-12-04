@@ -3302,3 +3302,880 @@ button {
 #physio-video .services-tag {
     color: #087f8c;
 }
+
+/* =========================================
+   PATIENT REVIEW FORM - DESIGN FIX
+   ========================================= */
+
+.testimonials-section .review-form-container {
+    max-width: 760px;
+    width: 100%;
+    margin: 35px auto 10px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e0eeeb;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(24, 75, 68, 0.08);
+    box-sizing: border-box;
+}
+
+.testimonials-section .review-form-container h2 {
+    color: #173b3a;
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.testimonials-section .review-form-container > p {
+    color: #647575;
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+.testimonials-section .review-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.testimonials-section .review-form-container form > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.testimonials-section .review-form-container form label {
+    display: block;
+    color: #173b3a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.testimonials-section .review-form-container input[type="text"],
+.testimonials-section .review-form-container select,
+.testimonials-section .review-form-container textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #d5e3df;
+    border-radius: 9px;
+    background: #fbfdfc;
+    color: #243447;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.testimonials-section .review-form-container textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.testimonials-section .review-form-container input:focus,
+.testimonials-section .review-form-container select:focus,
+.testimonials-section .review-form-container textarea:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
+}
+
+.testimonials-section .review-form-container form > div:has(input[type="checkbox"]) {
+    display: block;
+}
+
+.testimonials-section .review-form-container form > div:has(input[type="checkbox"]) label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.testimonials-section .review-form-container input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: #087f8c;
+}
+
+.testimonials-section .review-form-container button[type="submit"] {
+    display: inline-block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #087f8c;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.testimonials-section .review-form-container button[type="submit"]:hover {
+    background: #066b75;
+    transform: translateY(-2px);
+}
+
+.testimonials-section .google-review-link {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5eeeb;
+    text-align: center;
+}
+
+.testimonials-section .google-review-link p {
+    color: #647575;
+    margin-bottom: 12px;
+}
+
+.testimonials-section .google-review-link a {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 1px solid #087f8c;
+    border-radius: 9px;
+    color: #087f8c;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.testimonials-section .google-review-link a:hover {
+    background: #087f8c;
+    color: #ffffff;
+}
+
+.testimonials-section .review-stars {
+    color: #e5a000;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .testimonials-section .review-form-container {
+        padding: 22px 17px;
+        margin-top: 25px;
+    }
+
+    .testimonials-section .review-form-container h2 {
+        font-size: 23px;
+    }
+}
+
+/* End Patient Review Form Design Fix */
+
+
+/* Center the empty testimonials card */
+.testimonials-grid:has(.testimonial-card:only-child) {
+    grid-template-columns: minmax(280px, 360px);
+    justify-content: center;
+}
+
+
+
+/* Show More Reviews */
+.testimonial-card.review-hidden {
+    display: none !important;
+}
+
+.reviews-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 28px auto 10px;
+}
+
+.show-more-reviews {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background: #087f8c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.show-more-reviews:hover {
+    background: #066b75;
+    transform: translateY(-2px);
+}
+
+
+/* FLOATING PAGE SCROLL ARROWS */
+.page-scroll-controls {
+    position: fixed;
+    right: 22px;
+    bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.page-scroll-controls button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #087f8c;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20);
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.page-scroll-controls button:hover {
+    background: #066570;
+    transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+    .page-scroll-controls {
+        right: 14px;
+        bottom: 18px;
+    }
+
+    .page-scroll-controls button {
+        width: 43px;
+        height: 43px;
+        font-size: 23px;
+    }
+}
+
+
+/* FINAL SCROLL ARROW POSITIONS */
+.page-scroll-controls {
+    position: static !important;
+    display: contents !important;
+}
+
+#scrollToBottom {
+    position: fixed !important;
+    top: 45% !important;
+    right: 22px !important;
+    bottom: auto !important;
+    z-index: 9999 !important;
+}
+
+#scrollToTop {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 31px !important;
+    right: 100px !important;
+    z-index: 9999 !important;
+}
+
+@media (max-width: 600px) {
+    #scrollToBottom {
+        top: 45% !important;
+        right: 14px !important;
+    }
+
+    #scrollToTop {
+        bottom: 25px !important;
+        right: 85px !important;
+    }
+}
+
+
+/* FINAL ARROW PLACEMENT */
+.nav-links #scrollToBottom {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #087f8c;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.floating-whatsapp {
+    right: 88px !important;
+}
+
+#scrollToTop {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 31px !important;
+    top: auto !important;
+    z-index: 10000 !important;
+}
+
+@media (max-width: 768px) {
+    .nav-links #scrollToBottom {
+        margin: 5px 10px;
+    }
+
+    .floating-whatsapp {
+        right: 78px !important;
+    }
+
+    #scrollToTop {
+        right: 14px !important;
+        bottom: 25px !important;
+    }
+}
+
+
+/* BOTH SCROLL ARROWS SIDE BY SIDE */
+#scrollToBottom {
+    position: fixed !important;
+    top: auto !important;
+    right: 82px !important;
+    bottom: 31px !important;
+    z-index: 10000 !important;
+}
+
+#scrollToTop {
+    right: 22px !important;
+    bottom: 31px !important;
+}
+
+.floating-whatsapp {
+    right: 142px !important;
+}
+
+@media (max-width: 600px) {
+    #scrollToBottom {
+        right: 68px !important;
+        bottom: 25px !important;
+    }
+
+    #scrollToTop {
+        right: 14px !important;
+        bottom: 25px !important;
+    }
+
+    .floating-whatsapp {
+        right: 124px !important;
+    }
+}
+
+
+/* UP ARROW AT WEBSITE TOP-RIGHT */
+#scrollToTop {
+    position: fixed !important;
+    top: 100px !important;
+    right: 22px !important;
+    bottom: auto !important;
+    z-index: 10001 !important;
+}
+
+/* DOWN ARROW REMAINS AT ITS CURRENT POSITION */
+#scrollToBottom {
+    position: fixed !important;
+    top: auto !important;
+    right: 22px !important;
+    bottom: 31px !important;
+    z-index: 10001 !important;
+}
+
+@media (max-width: 600px) {
+    #scrollToTop {
+        top: 90px !important;
+        right: 14px !important;
+    }
+
+    #scrollToBottom {
+        right: 14px !important;
+        bottom: 25px !important;
+    }
+}
+
+
+/* ABOUT SECTION - THREE PASTEL FEATURE CARDS */
+.about-features .about-card:nth-child(1) {
+    background: #E4F5F2 !important;
+    border: 1px solid #C8E9E3;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(8, 127, 140, 0.08);
+}
+
+.about-features .about-card:nth-child(2) {
+    background: #EAF0FF !important;
+    border: 1px solid #D5E0FA;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(69, 105, 181, 0.08);
+}
+
+.about-features .about-card:nth-child(3) {
+    background: #FFF2E5 !important;
+    border: 1px solid #F5DFC7;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(196, 122, 50, 0.08);
+}
+
+.about-features .about-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-features .about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+}
+
+
+/* DARKER ABOUT FEATURE CARD COLORS */
+.about-features .about-card:nth-child(1) {
+    background: #B8E3DA !important;
+    border-color: #94CFC1 !important;
+}
+
+.about-features .about-card:nth-child(2) {
+    background: #C5D3F2 !important;
+    border-color: #AABDE9 !important;
+}
+
+.about-features .about-card:nth-child(3) {
+    background: #F2D2B1 !important;
+    border-color: #E8BD91 !important;
+}
+
+.about-features .about-card h3,
+.about-features .about-card p,
+.about-features .about-card .about-card-link {
+    color: #243447 !important;
+}
+
+
+/* QUALIFICATIONS & REGISTRATIONS - FIVE COLORED CARDS */
+.doctor-credentials-grid .doctor-credential-card {
+    border-radius: 16px;
+    border: 1px solid transparent;
+    box-shadow: 0 6px 18px rgba(36, 52, 71, 0.09);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.doctor-credentials-grid .doctor-credential-card:nth-child(1) {
+    background: #B8E3DA !important;
+    border-color: #94CFC1;
+}
+
+.doctor-credentials-grid .doctor-credential-card:nth-child(2) {
+    background: #C5D3F2 !important;
+    border-color: #AABDE9;
+}
+
+.doctor-credentials-grid .doctor-credential-card:nth-child(3) {
+    background: #F2D2B1 !important;
+    border-color: #E8BD91;
+}
+
+.doctor-credentials-grid .doctor-credential-card:nth-child(4) {
+    background: #D9D0ED !important;
+    border-color: #C3B5E0;
+}
+
+.doctor-credentials-grid .doctor-credential-card:nth-child(5) {
+    background: #D8E5C1 !important;
+    border-color: #BED39D;
+}
+
+.doctor-credentials-grid .doctor-credential-card h4,
+.doctor-credentials-grid .doctor-credential-card p,
+.doctor-credentials-grid .doctor-credential-card strong,
+.doctor-credentials-grid .doctor-credential-card span {
+    color: #243447;
+}
+
+.doctor-credentials-grid .doctor-credential-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(36, 52, 71, 0.13);
+}
+
+/* Doctor Profile Hero Card Background */
+.doctor-hero-card {
+    background: #B8E3DA !important;
+    border: 1px solid #94CFC1 !important;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(28, 78, 85, 0.12);
+}
+
+.doctor-hero-info h2 {
+    color: #183B46 !important;
+}
+
+.doctor-hero-info h3 {
+    color: #245A63 !important;
+}
+
+.doctor-hero-info p,
+.doctor-quick-info {
+    color: #243447;
+}
+
+/* ===== Physiotherapy Services - Individual Card Colors ===== */
+#services .service-list > .service-card:nth-child(1) {
+    background: #B8E3DA !important;
+    border-color: #94CFC1 !important;
+}
+
+#services .service-list > .service-card:nth-child(2) {
+    background: #C5D3F2 !important;
+    border-color: #AABDE9 !important;
+}
+
+#services .service-list > .service-card:nth-child(3) {
+    background: #F2D2B1 !important;
+    border-color: #E8BD91 !important;
+}
+
+#services .service-list > .service-card h3 {
+    color: #243447 !important;
+}
+
+#services .service-list > .service-card p {
+    color: #34495E !important;
+}
+
+
+/* ===== Patient Feedback - Review Card Colors ===== */
+.testimonials-grid .testimonial-card:nth-child(3n+1) {
+    background: #B8E3DA !important;
+    border-color: #94CFC1 !important;
+}
+
+.testimonials-grid .testimonial-card:nth-child(3n+2) {
+    background: #C5D3F2 !important;
+    border-color: #AABDE9 !important;
+}
+
+.testimonials-grid .testimonial-card:nth-child(3n+3) {
+    background: #F2D2B1 !important;
+    border-color: #E8BD91 !important;
+}
+
+.testimonials-grid .testimonial-card p,
+.testimonials-grid .testimonial-card h3,
+.testimonials-grid .testimonial-card span {
+    color: #243447;
+}
+
+
+/* ===== Share Your Experience - Background Color ===== */
+.review-form-container {
+    background: #D9D0ED !important;
+    border: 1px solid #C3B5E0 !important;
+}
+
+.review-form-container h2,
+.review-form-container p,
+.review-form-container label {
+    color: #243447 !important;
+}
+
+
+/* ===== Clinic Timings - Individual Card Colors ===== */
+.clinic-timings .timing-card > div:nth-child(1) {
+    background: #B8E3DA !important;
+    color: #243447 !important;
+}
+
+.clinic-timings .timing-card > div:nth-child(2) {
+    background: #C5D3F2 !important;
+    color: #243447 !important;
+}
+
+.clinic-timings .timing-card > div:nth-child(3) {
+    background: #F2D2B1 !important;
+    color: #243447 !important;
+}
+
+.clinic-timings .timing-card > div:nth-child(4) {
+    background: #D9D0ED !important;
+    color: #243447 !important;
+}
+
+.clinic-timings .timing-card > div:hover {
+    transform: translateY(-6px);
+    filter: brightness(0.97);
+}
+
+
+/* ===== Main Doctor Profile Card Background ===== */
+.doctor-profile-section .doctor-hero-card {
+    background: #B8E3DA !important;
+    border: 1px solid #94CFC1 !important;
+    box-shadow: 0 8px 30px rgba(28, 78, 85, 0.10);
+}
+
+.doctor-profile-section .doctor-hero-info h2 {
+    color: #123F47 !important;
+}
+
+.doctor-profile-section .doctor-hero-info h3 {
+    color: #245A63 !important;
+}
+
+.doctor-profile-section .doctor-hero-info p,
+.doctor-profile-section .doctor-hero-info span {
+    color: #34495E;
+}
+
+
+/* ===== Doctor Profile Card - New Lavender Blue ===== */
+.doctor-profile-section .doctor-hero-card {
+    background: #C5D3F2 !important;
+    border: 1px solid #AABDE9 !important;
+    box-shadow: 0 8px 30px rgba(36, 52, 71, 0.12);
+}
+
+/* ===== Doctor Profile Card - Stronger Background ===== */
+.doctor-profile-section .doctor-hero-card {
+    background: #70C5B2 !important;
+    border: 1px solid #4EAA98 !important;
+    box-shadow: 0 8px 30px rgba(28, 78, 85, 0.15);
+}
+
+
+/* ===== Doctor Profile Card - Purple Background ===== */
+.doctor-profile-section .doctor-hero-card {
+    background: #B49AD9 !important;
+    border: 1px solid #9475C2 !important;
+    box-shadow: 0 8px 30px rgba(50, 35, 80, 0.16);
+}
+
+
+/* ===== Book Appointment Heading Background ===== */
+#booking .section-header,
+#booking-form .section-header {
+    background: #A9BCE8 !important;
+    border-radius: 18px;
+    padding: 22px 18px;
+    margin-bottom: 25px;
+}
+
+
+/* ===== Book Appointment Heading Dark Background ===== */
+#booking .section-header,
+#booking-form .section-header {
+    background: #6479B8 !important;
+    border: 1px solid #4E619B;
+    border-radius: 18px;
+    padding: 22px 18px;
+    margin-bottom: 25px;
+}
+
+#booking .section-header h2,
+#booking .section-header p,
+#booking-form .section-header h2,
+#booking-form .section-header p {
+    color: #FFFFFF !important;
+}
+
+
+/* ==========================================
+   PRAYASH HEALTHCARE - FINAL HOME PAGE THEME
+   ========================================== */
+
+/* Common readable text */
+.about-features .about-card,
+.doctor-credentials-grid .doctor-credential-card,
+#services .service-list > .service-card,
+.testimonials-grid .testimonial-card,
+.clinic-timings .timing-card > div {
+    color: #243447;
+}
+
+/* About Cards */
+.about-features .about-card:nth-child(1) {
+    background: #D2E9E4 !important;
+    border-color: #A9CEC4 !important;
+}
+.about-features .about-card:nth-child(2) {
+    background: #D6DFF1 !important;
+    border-color: #B3C3E2 !important;
+}
+.about-features .about-card:nth-child(3) {
+    background: #F0DDC9 !important;
+    border-color: #DFC2A3 !important;
+}
+
+/* Main Doctor Profile */
+.doctor-profile-section .doctor-hero-card {
+    background: #D2E9E4 !important;
+    border: 1px solid #A9CEC4 !important;
+}
+.doctor-profile-section .doctor-hero-info h2,
+.doctor-profile-section .doctor-hero-info h3 {
+    color: #174B50 !important;
+}
+
+/* Qualifications */
+.doctor-credentials-grid .doctor-credential-card:nth-child(1) {
+    background: #D2E9E4 !important;
+    border-color: #A9CEC4 !important;
+}
+.doctor-credentials-grid .doctor-credential-card:nth-child(2) {
+    background: #D6DFF1 !important;
+    border-color: #B3C3E2 !important;
+}
+.doctor-credentials-grid .doctor-credential-card:nth-child(3) {
+    background: #F0DDC9 !important;
+    border-color: #DFC2A3 !important;
+}
+.doctor-credentials-grid .doctor-credential-card:nth-child(4) {
+    background: #DDD4EF !important;
+    border-color: #C4B5DF !important;
+}
+.doctor-credentials-grid .doctor-credential-card:nth-child(5) {
+    background: #DCE8C8 !important;
+    border-color: #BED39D !important;
+}
+
+/* Physiotherapy Services */
+#services .service-list > .service-card:nth-child(1) {
+    background: #D2E9E4 !important;
+    border-color: #A9CEC4 !important;
+}
+#services .service-list > .service-card:nth-child(2) {
+    background: #D6DFF1 !important;
+    border-color: #B3C3E2 !important;
+}
+#services .service-list > .service-card:nth-child(3) {
+    background: #F0DDC9 !important;
+    border-color: #DFC2A3 !important;
+}
+
+/* Patient Reviews */
+.testimonials-grid .testimonial-card:nth-child(3n+1) {
+    background: #D2E9E4 !important;
+    border-color: #A9CEC4 !important;
+}
+.testimonials-grid .testimonial-card:nth-child(3n+2) {
+    background: #D6DFF1 !important;
+    border-color: #B3C3E2 !important;
+}
+.testimonials-grid .testimonial-card:nth-child(3n+3) {
+    background: #F0DDC9 !important;
+    border-color: #DFC2A3 !important;
+}
+
+/* Review Form */
+.review-form-container {
+    background: #DDD4EF !important;
+    border-color: #C4B5DF !important;
+}
+
+/* Clinic Timings */
+.clinic-timings .timing-card > div:nth-child(1) {
+    background: #D2E9E4 !important;
+}
+.clinic-timings .timing-card > div:nth-child(2) {
+    background: #D6DFF1 !important;
+}
+.clinic-timings .timing-card > div:nth-child(3) {
+    background: #F0DDC9 !important;
+}
+.clinic-timings .timing-card > div:nth-child(4) {
+    background: #DDD4EF !important;
+}
+
+/* Doctor Consultation */
+.doctor-consultation-card {
+    background: #D2E9E4 !important;
+    border-color: #A9CEC4 !important;
+}
+
+
+/* ==========================================
+   PRAYASH - MAIN SECTION BACKGROUND THEME
+   ========================================== */
+
+/* Home */
+.hero#home {
+    background: linear-gradient(135deg, #E2F2EF 0%, #EDF3FA 100%) !important;
+}
+
+/* About Us */
+.about-section#about {
+    background: #F2F7F6 !important;
+}
+
+/* Our Services */
+section#services {
+    background: #EDF3FA !important;
+}
+
+/* Gallery */
+.gallery-section#gallery {
+    background: #F8F5F0 !important;
+}
+
+/* Patient Reviews */
+.testimonials-section#testimonials {
+    background: #F2F7F6 !important;
+}
+
+/* Contact */
+section#contact-info {
+    background: #EDF3FA !important;
+}
+
+/* Appointment */
+section#appointment {
+    background: #F8F5F0 !important;
+}
+
+
+/* ===== FINAL HERO SLIDER ARROW DESIGN ===== */
+.hero-slider .slider-arrow {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+    border: 2px solid rgba(255,255,255,0.9) !important;
+    font-size: 18px !important;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.20);
+    transition: all 0.25s ease;
+}
+
+.hero-slider .slider-prev {
+    left: 16px !important;
+}
+
+.hero-slider .slider-next {
+    right: 16px !important;
+}
+
+.hero-slider .slider-arrow:hover {
+    background: #075F69 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-50%) scale(1.08);
+}
+
+@media (max-width: 768px) {
+    .hero-slider .slider-arrow {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 16px !important;
+    }
+
+    .hero-slider .slider-prev {
+        left: 10px !important;
+    }
+
+    .hero-slider .slider-next {
+        right: 10px !important;
+    }
+}
+

@@ -1,51 +1,53 @@
 # Prayash Healthcare Physiotherapy
 
-A dynamic, full-stack physiotherapy clinic website developed using **Python Django**, HTML, CSS, and JavaScript. The website helps patients explore physiotherapy services, request appointments, and allows the doctor to manage appointment records through a secure dashboard.
+A full-stack physiotherapy clinic website built with **Python, Django, HTML, CSS, and JavaScript**. It provides clinic information, online appointment requests, patient reviews, and a doctor dashboard for managing clinic activity.
 
-## 🌐 Live Demo
+## Live Website
 
-[Visit Website](https://pratul45.pythonanywhere.com/)
+**[Visit Prayash Physiotherapy](https://pratul45.pythonanywhere.com/)**
 
-## 📌 Project Overview
+## Features
 
-Prayash Healthcare Physiotherapy is a web-based clinic management solution designed to provide patients with an easy way to access clinic information and request appointments online.
+### Patient Website
+- Responsive design for desktop and mobile.
+- Clinic, doctor, and physiotherapy service information.
+- Online appointment request form.
+- Patient review submission.
+- Reviews require doctor approval before public display.
+- Separate Google Review link.
+- WhatsApp and contact options.
 
-The project includes a patient-facing website and a doctor dashboard for managing appointment requests.
+### Doctor Dashboard
+- Doctor login and dashboard.
+- View and manage appointment requests.
+- Update appointment status.
+- Review moderation and approval.
+- Dashboard notifications.
+- Browser notification support.
 
-## ✨ Features
+### Email Notifications
+- New appointment request notifications.
+- Patient appointment-related email updates.
+- New patient review notifications.
 
-- **Responsive Website:** User-friendly interface for desktop and mobile devices.
-- **Appointment Booking:** Patients can submit appointment requests through an online form.
-- **Appointment Management:** Doctor can view and manage appointment records.
-- **Doctor Login:** Authentication-based access to the doctor dashboard.
-- **Appointment Status Management:** Manage appointment statuses.
-- **Email Notifications:** Email configuration for appointment notifications.
-- **Service Information:** Display physiotherapy services and clinic information.
-- **Interactive UI:** Navigation, buttons, and interactive frontend elements.
-
-## 🛠️ Technologies Used
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend programming |
+| Python | Backend |
 | Django | Web framework |
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive design |
+| HTML5 | Page structure |
+| CSS3 | Styling |
 | JavaScript | Frontend interactions |
-| SQLite / Configured Database | Data storage |
+| SQLite | Current deployed database |
 | Git & GitHub | Version control |
+| PythonAnywhere | Hosting |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 prayash-physiotherapy/
-│
 ├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
 ├── core/
 │   ├── migrations/
 │   ├── static/
@@ -54,108 +56,91 @@ prayash-physiotherapy/
 │   │   └── js/
 │   ├── templates/
 │   │   └── core/
-│   │       ├── home.html
-│   │       ├── doctor_login.html
-│   │       └── doctor_dashboard.html
-│   ├── admin.py
 │   ├── models.py
 │   ├── urls.py
 │   └── views.py
-│
 ├── manage.py
 ├── requirements.txt
 └── .gitignore
 ```
 
-## ⚙️ Installation & Setup
+## Run Locally
 
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/pratulshukla45-source/prayash-physiotherapy.git
-```
-
-### 2. Navigate to Project Directory
-
-```bash
 cd prayash-physiotherapy
 ```
 
-### 3. Create Virtual Environment
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate Virtual Environment (Windows)
+Windows PowerShell:
 
-```bash
-venv\Scripts\activate
+```powershell
+venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+### 4. Configure Environment Variables
 
-The project uses environment variables for sensitive settings such as Django secret key and email credentials.
+Configure these variables in your local environment:
 
-Set the following variables in your local environment:
+- `SECRET_KEY`
+- `DJANGO_DEBUG`
+- `DJANGO_ALLOWED_HOSTS`
+- `EMAIL_HOST_USER`
+- `EMAIL_HOST_PASSWORD`
+- `DEFAULT_FROM_EMAIL`
+- `CLINIC_NOTIFICATION_EMAIL`
 
-```text
-SECRET_KEY=your-secret-key
-EMAIL_HOST_USER=your-email
-EMAIL_HOST_PASSWORD=your-email-app-password
-DEFAULT_FROM_EMAIL=your-email
-CLINIC_NOTIFICATION_EMAIL=clinic-email
-```
+Never upload actual passwords, secret keys, or email credentials to GitHub.
 
-Do not share or commit actual credentials to GitHub.
-
-### 7. Apply Database Migrations
+### 5. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 8. Run Development Server
+### 6. Run Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open the following URL in your browser:
+Open: http://127.0.0.1:8000/
 
-```text
-http://127.0.0.1:8000/
-```
+## Deployment
 
-## 🔐 Security Notes
-
-- Secret keys and email credentials are managed through environment variables.
-- Database files, virtual environments, and local backup files are excluded using `.gitignore`.
-- Never upload passwords, API keys, or other sensitive credentials to a public repository.
-
-## 🚀 Deployment
-
-The project is deployed on PythonAnywhere.
+The project is currently deployed on PythonAnywhere.
 
 Live Website: https://pratul45.pythonanywhere.com/
 
-## 👨‍💻 Developer
+The custom domain has been purchased through HostyCare but is awaiting owner approval and configuration.
+
+## Security and Maintenance
+
+- Keep secret keys and email credentials out of GitHub.
+- Do not upload database files, virtual environments, or local backups.
+- Back up the production database before applying migrations.
+- Test appointment and review workflows after deployment.
+
+## Developer
 
 **Pratul Shukla**
 
-- GitHub: [pratulshukla45-source](https://github.com/pratulshukla45-source)
-- Project Repository: [Prayash Healthcare Physiotherapy](https://github.com/pratulshukla45-source/prayash-physiotherapy)
+- GitHub: https://github.com/pratulshukla45-source
+- Repository: https://github.com/pratulshukla45-source/prayash-physiotherapy
 
 ---
 
-⭐ If you find this project useful, feel free to explore the repository.
-
-**Built with Python Django.**
+Built with Python and Django.
